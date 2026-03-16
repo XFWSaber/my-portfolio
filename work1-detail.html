@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>作品详情 | ZhangYQ</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text: #111111;
+            --accent: #1b36ff;
+            --container-padding: clamp(20px, 5vw, 5%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 var(--container-padding); }
+        
+        .detail-header { padding: clamp(60px, 10vw, 100px) 0 50px; }
+        .back-link { display: inline-flex; align-items: center; margin-bottom: 24px; color: var(--accent); font-weight: 700; gap: 8px;}
+        .detail-header h1 { font-size: clamp(2.2rem, 6vw, 4.5rem); letter-spacing: -2px; line-height: 1.1; margin-bottom: 15px; }
+        .detail-meta { color: #666; font-size: 1.1rem; max-width: 700px; }
+
+        /* 项目信息表 */
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; padding: 30px 0; border-top: 1px solid #eee; border-bottom: 1px solid #eee; margin-bottom: 50px; }
+        .info-item p:first-child { font-size: 0.8rem; color: #999; text-transform: uppercase; margin-bottom: 5px; }
+        .info-item p:last-child { font-weight: 700; }
+
+        /* 图片画廊 */
+        .image-gallery { display: flex; flex-direction: column; gap: 40px; padding-bottom: 100px; }
+        .gallery-item-wrapper { width: 100%; border-radius: 20px; overflow: hidden; background: #f9f9f9; box-shadow: 0 15px 40px rgba(0,0,0,0.06); cursor: zoom-in; }
+        .gallery-item-wrapper img { width: 100%; height: auto; max-height: 85vh; object-fit: contain; display: block; }
+
+        /* 灯箱 */
+        .lightbox { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255, 255, 255, 0.98); display: flex; align-items: center; justify-content: center; z-index: 1000; opacity: 0; visibility: hidden; transition: all 0.4s ease; backdrop-filter: blur(10px); }
+        .lightbox.active { opacity: 1; visibility: visible; }
+        .lightbox-content { max-width: 95vw; max-height: 95vh; object-fit: contain; cursor: zoom-out; border-radius: 8px; }
+
+        /* 占位符样式 */
+        .img-placeholder { height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #ccc; border: 2px dashed #eee; border-radius: 20px; gap: 10px; }
+	/* --- 二级页面页脚专用样式 --- */
+.footer { 
+    background: #000; 
+    color: #fff; 
+    padding: 60px 0 40px; 
+    width: 100%;
+    margin-top: 100px; /* 与上方内容保持间距 */
+}
+
+/* 确保二级页面邮箱地址也自适应且颜色正确 */
+.footer-huge-link { 
+    font-size: clamp(1.5rem, 5.5vw, 5rem); 
+    font-weight: 800; 
+    display: block; 
+    margin-bottom: 40px; 
+    color: #ffffff !important; 
+    line-height: 1.1;
+    inline-size: 100%;
+    overflow-wrap: break-word;
+    word-break: break-all;
+    transition: opacity 0.3s ease;
+}
+
+.footer-huge-link:hover { opacity: 0.7; }
+
+.footer-bottom { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+    gap: 40px; 
+    border-top: 1px solid #333; 
+    padding-top: 30px; 
+}
+
+.footer-bottom ul { list-style: none; }
+.footer-bottom li { margin-bottom: 12px; font-size: 0.9rem; }
+.footer-bottom a { color: #888; transition: color 0.3s; }
+.footer-bottom a:hover { color: #fff; }
+
+@media (min-width: 992px) {
+    .footer-bottom { grid-template-columns: 2fr 1fr 1fr; }
+}
+
+/* 同样解决二级页面手机端下拉背景色问题 */
+html { background-color: #000; }
+/* 1. 全局取消所有链接的下划线 */
+a { 
+    text-decoration: none !important; 
+    color: inherit; 
+}
+
+/* 2. 专门针对页脚大邮箱的优化 */
+.footer-huge-link { 
+    font-size: clamp(1.5rem, 5.5vw, 5rem); 
+    font-weight: 800; 
+    display: block; 
+    margin-bottom: 40px; 
+    color: #ffffff !important; 
+    line-height: 1.1;
+    
+    /* 强制去掉下划线 */
+    text-decoration: none !important; 
+    
+    /* 防止手机端溢出 */
+    inline-size: 100%;
+    overflow-wrap: break-word;
+    word-break: break-all;
+}
+
+/* 3. 底部小导航链接去掉下划线并加个悬停效果 */
+.footer-bottom a {
+    text-decoration: none !important;
+    transition: color 0.3s ease;
+}
+
+.footer-bottom a:hover {
+    color: var(--accent-color); /* 悬停时变色，而不是出横线 */opacity: 0.8;
+}
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="detail-header">
+            <a href="index.html" class="back-link">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                返回首页
+            </a>
+            <h1>Graphic Design 01</h1>
+            <p class="detail-meta">Graphic Design - 1</p>
+        </header>
+
+        <div class="info-grid">
+            <div class="info-item"><p>服务品牌</p><p>XXXXXX</p></div>
+            <div class="info-item"><p>项目类别</p><p>Graphic Design</p></div>
+            <div class="info-item"><p>服务时间</p><p>202505</p></div>
+            <div class="info-item"><p>服务人员</p><p><a href="#" style="color:var(--accent); text-decoration: underline;">Zhangyqiu ↗</a></p></div>
+        </div>
+
+        <main class="image-gallery">
+            <div class="gallery-item-wrapper">
+                <img src="otho_1.jpg" class="zoom-trigger" alt="Main View" 
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="img-placeholder" style="display:none;">
+                    <span>🖼️ Main View</span>
+                    <small>等待替换主图</small>
+                </div>
+            </div>
+
+            <div class="gallery-item-wrapper">
+                <img src="otho_long.jpg" class="zoom-trigger" alt="Detail View" 
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="img-placeholder" style="display:none;">
+                    <span>🖼️ Detail View</span>
+                    <small>等待替换详情图</small>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="lightbox" id="lightbox">
+        <img src="" class="lightbox-content" id="lightbox-img">
+    </div>
+
+    <script>
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const triggers = document.querySelectorAll('.zoom-trigger');
+
+        triggers.forEach(img => {
+            img.addEventListener('click', () => {
+                lightboxImg.src = img.src;
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        lightbox.addEventListener('click', () => {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') lightbox.click();
+        });
+    </script>
+<footer class="footer">
+    <div class="container">
+        <p style="text-transform: uppercase; letter-spacing: 1px; color: #888; margin-bottom: 20px; font-size: 1rem;">有兴趣了解？联系我</p>
+        
+        <a href="mailto:hello@zhangyqiu.online" class="footer-huge-link">
+    hello@zhangyqiu.online
+</a>
+        
+        <div class="footer-bottom">
+            <div class="footer-brand-info">
+                <h2 style="color: #fff; font-size: 1.5rem; margin-bottom: 10px;">Zhangyqiu.online™</h2>
+                <p style="color: #aaa; font-size: 0.9rem;">时尚易逝，风格永存。设计的价值在于塑造风格，而非追逐潮流。</p>
+            </div>
+
+            <div class="footer-nav-group">
+                <h4 style="color: #fff; margin-bottom: 15px;">导航 (Nav)</h4>
+                <ul>
+                    <li><a href="index.html">首页 | Home</a></li>
+                    <li><a href="index.html#profilio">作品 | Projects</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-nav-group">
+                <h4 style="color: #fff; margin-bottom: 15px;">社交 (Social)</h4>
+                <ul>
+                    <li><a href="javascript:void(0)" onclick="alert('微信号：XFWARCHER')">Wechat | 微信</a></li>
+                    <li><a href="mailto:hello@zhangyqiu.online">Email | 邮箱</a></li>
+                    <li><a href="tel:18019499340">Telephone | 电话</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

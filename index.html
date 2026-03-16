@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>张雁秋 | 视觉设计师</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           1. 核心变量
+           ========================================= */
+        :root {
+            --bg-light: #ffffff;
+            --bg-dark: #111111;
+            --text-dark: #111111;
+            --text-light: #ffffff;
+            --accent-color: #d4ff00;
+            
+            --gradient-primary: linear-gradient(135deg, #1b36ff 0%, #8c32ff 100%);
+            --gradient-card: linear-gradient(135deg, #2b2b2b 0%, #111111 100%);
+
+            --font-main: 'Plus Jakarta Sans', sans-serif;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            
+            --container-padding: clamp(20px, 5vw, 5%);
+            --space-sm: 30px;
+            --space-md: 50px;
+            --space-lg: 80px;
+        }
+
+        /* =========================================
+           2. 基础重置 & Flex 粘性布局
+           ========================================= */
+        * { margin: 0; padding: 0; box-sizing: border-box; } 
+        
+        html { background-color: #000; }
+        
+        body { 
+            font-family: var(--font-main); 
+            color: var(--text-dark); 
+            background: var(--bg-light); 
+            line-height: 1.5; 
+            overflow-x: hidden; 
+            -webkit-font-smoothing: antialiased;
+            
+            /* 关键修复：使用 Flex 使 footer 始终贴底 */
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* 主要内容区域自动撑开 */
+        .main-content {
+            flex: 1 0 auto; /* 允许增长，不收缩，自动撑开 */
+            width: 100%;
+        }
+        
+        a { text-decoration: none; color: inherit; }
+        
+        img, picture, video { 
+            max-width: 100%; 
+            height: auto; 
+            display: block; 
+            border-radius: var(--radius-md); 
+        }
+        
+        .container { 
+            width: 100%; 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            padding: 0 var(--container-padding); 
+        }
+        
+        .section-title { 
+            font-size: clamp(2rem, 5vw, 4.5rem); 
+            font-weight: 800; 
+            letter-spacing: -1px; 
+            margin-bottom: clamp(1.5rem, 4vw, 2rem); 
+            color: #1b36ff; 
+            word-wrap: break-word;
+        }
+        
+        .btn { 
+            display: inline-flex; align-items: center; justify-content: center;
+            background: var(--accent-color); color: #000; font-weight: 700;
+            padding: 14px 28px; border-radius: 50px; transition: transform 0.3s ease;
+            white-space: nowrap;
+        }
+        .btn:hover { transform: scale(1.05); }
+
+        .img-placeholder {
+            background-color: #e0e0e0;
+            width: 100%; height: 100%; min-height: 250px;
+            display: flex; align-items: center; justify-content: center;
+            color: #888; font-size: 0.9rem; border-radius: var(--radius-md);
+            border: 1px dashed #bbb; text-align: center; padding: 20px;
+        }
+
+        .fade-in { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* =========================================
+           3. 区块布局 (间距紧凑)
+           ========================================= */
+           
+        /* --- Hero 区域 --- */
+        .hero { 
+            background: var(--gradient-primary); 
+            color: var(--text-light); 
+            padding: clamp(40px, 10vw, 60px) 0 clamp(30px, 6vw, 50px);
+            min-height: auto; 
+            display: flex; 
+            flex-direction: column; 
+        }
+        .hero-top { 
+            display: flex; 
+            justify-content: space-between; 
+            flex-wrap: wrap; 
+            gap: 10px; 
+            margin-bottom: 60px;
+            font-size: 0.85rem; 
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+            opacity: 0.8;
+        }
+        .hero h1 { 
+            font-size: clamp(3rem, 12vw, 10rem); 
+            font-weight: 800; 
+            line-height: 0.95; 
+            letter-spacing: -2px; 
+            margin-bottom: 80px;
+            word-break: break-word; 
+        }
+        .hero p.subtitle { 
+            font-size: clamp(1.1rem, 3vw, 2rem); 
+            max-width: 800px; 
+            font-weight: 500; 
+            line-height: 1.4; 
+            margin-bottom: 40px;
+        }
+        
+        .bento-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); 
+            gap: 20px; 
+        }
+        .bento-card { 
+            background: var(--gradient-card); 
+            border-radius: var(--radius-lg); 
+            padding: clamp(20px, 4vw, 30px); 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: space-between; 
+            min-height: 220px; 
+            gap: 20px;
+        }
+        .bento-card h3 { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; }
+        .bento-card p { color: #aaa; font-size: 0.9rem; line-height: 1.5; }
+
+        /* --- 统计区域 (数字居中) --- */
+        .stats-section { 
+            background: #fff; 
+            padding: 40px 0;
+        }
+        .stats-wrapper { 
+            display: grid; 
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 40px 20px; 
+            border-top: 1px solid #eee; 
+            padding-top: 40px; 
+        }
+        .stat-box { 
+            text-align: center; 
+        }
+        .stat-box h2 { 
+            font-size: clamp(2.5rem, 6vw, 4rem); 
+            font-weight: 800; 
+            letter-spacing: -2px; 
+            line-height: 1; 
+            margin-bottom: 8px;
+            color: #111;
+        }
+        .stat-box p { 
+            font-size: 1rem; 
+            color: #555; 
+        }
+
+        @media (min-width: 768px) {
+            .stats-wrapper { 
+                grid-template-columns: repeat(4, 1fr); 
+                gap: 20px; 
+                border-top: none; 
+                padding-top: 0;
+            }
+        }
+
+        /* --- Profilio 区域 --- */
+        .services { 
+            padding: 40px 0 50px 0;
+            background: #fff; 
+        }
+        .services-wrapper { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); 
+            gap: clamp(30px, 6vw, 40px);
+            align-items: center;
+        }
+        .service-list { 
+            list-style: none; 
+            border-top: 1px solid #eee; 
+            margin-top: 15px;
+        }
+        .service-list li { 
+            padding: 20px 0;
+            border-bottom: 1px solid #eee; 
+            font-size: clamp(1.2rem, 2.5vw, 1.5rem); 
+            font-weight: 700; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            gap: 15px;
+        }
+
+        /* --- 作品区域 --- */
+        .work { 
+            padding: 50px 0;
+            background: #ffffff;  /* 添加白色背景 */
+        }
+        .work-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); 
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .work-item { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 15px; 
+        }
+        .work-item h4 { 
+            font-size: clamp(1.2rem, 2vw, 1.5rem); 
+            margin-top: 5px; 
+        }
+
+        /* --- Footer 区域 (粘性布局) --- */
+        .footer { 
+            background: #000; 
+            color: var(--text-light); 
+            padding: 50px 0 30px;
+            width: 100%;
+            flex-shrink: 0; /* 防止 footer 被压缩 */
+        }
+
+        .footer-huge-link { 
+            font-size: clamp(1.5rem, 5.5vw, 5rem); 
+            font-weight: 800; 
+            display: block; 
+            margin-bottom: 30px;
+            color: #ffffff !important; 
+            line-height: 1.1;
+            inline-size: 100%;
+            overflow-wrap: break-word;
+            word-break: break-all;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-huge-link:hover {
+            color: var(--accent-color) !important;
+            opacity: 0.8;
+        }
+
+        .footer-bottom { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+            gap: 40px; 
+            border-top: 1px solid #333; 
+            padding-top: 25px;
+        }
+        
+        .footer-bottom ul { list-style: none; margin-bottom: 0; }
+        .footer-bottom li { margin-bottom: 10px; }
+
+        @media (min-width: 992px) {
+            .footer-bottom { grid-template-columns: 2fr 1fr 1fr; }
+        }
+
+    </style>
+</head>
+<body>
+    <!-- 主要内容区域 (flex 自动撑开) -->
+    <div class="main-content">
+        <!-- ========== Hero 头部 ========== -->
+        <header class="hero">
+            <div class="container">
+                <div class="hero-top fade-in">
+                    <span>Zhangyqiu.online™ — Personal Digital Studio</span>
+                    <span>Design ↓</span>
+                </div>
+                
+                <h1 class="fade-in">Zhangyqiu</h1>
+                <p class="subtitle fade-in">
+                    好的设计能够跨越视觉感知，直抵人们内心深处，引发情感共鸣，这是设计超越物质形态，实现更高层次沟通的核心力量。
+                </p>
+                
+                <div class="bento-grid fade-in">
+                    <div class="bento-card" style="background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);">
+                        <div><span style="background: var(--accent-color); color: #000; padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: bold;">核心业务</span></div>
+                        <div><h3>不仅是设计，更是体验。</h3></div>
+                    </div>
+                    <div class="bento-card" style="padding: 0; overflow: hidden; border: none;">
+                        <img src="images/Logo.png" alt="Logo" onerror="this.style.display='none'" style="border: none; border-radius: var(--radius-lg);">
+                    </div>
+                    <div class="bento-card">
+                        <p>平均数据增长</p>
+                        <div>
+                            <h3 style="font-size: clamp(2.5rem, 5vw, 3.5rem); color: var(--accent-color); margin-bottom: 10px;">+32%</h3>
+                            <p style="color: #ddd;">通过优秀的设计体验提升用户转化率。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- ========== 统计数据区域 ========== -->
+        <section class="stats-section">
+            <div class="container">
+                <div class="stats-wrapper fade-in">
+                    <div class="stat-box"><h2>3+</h2><p>Years Exp</p></div>
+                    <div class="stat-box"><h2>50+</h2><p>Projects</p></div>
+                    <div class="stat-box"><h2>5+</h2><p>Clients</p></div>
+                    <div class="stat-box"><h2>100%</h2><p>Satisfaction</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== Profilio 区域 ========== -->
+        <section class="services" id="profilio">
+            <div class="container fade-in">
+                <h2 class="section-title">Profilio</h2>
+                <div class="services-wrapper">
+                    <div>
+                        <h3 style="font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 20px; line-height: 1.3;">通过创新思维解决实际问题。</h3>
+                        <ul class="service-list">
+                            <li>
+                                <a href="#graphic" style="display: flex; justify-content: space-between; align-items: center; width: 100%; text-decoration: none; color: inherit;">
+                                    <span>01. 品牌视觉设计 | Graphic Design</span> <span>→</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#three-d" style="display: flex; justify-content: space-between; align-items: center; width: 100%; text-decoration: none; color: inherit;">
+                                    <span>02. 3D设计 | 3D Design</span> <span>→</span>
+                                </a>
+                            </li>
+                            <li><span>03. 个人练习 | Personal Design</span> <span>→</span></li>
+                        </ul>
+                    </div>
+                    <div>
+                         <img src="images/service_scenario_Pic.png" alt="Part 1" style="height: auto; aspect-ratio: 3/2; border-radius: var(--radius-lg);">
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 品牌视觉设计作品区域 ========== -->
+        <section class="work container" id="graphic">
+            <div class="container">
+                <h2 class="section-title fade-in">01. 品牌视觉设计 | Graphic Design</h2>
+                <div class="work-grid fade-in">
+                    <a href="work1-detail.html" class="work-item" style="display: block; text-decoration: none; color: inherit;">
+                            <img src="images/Graphic_Design_Part_01.jpg" alt="Part 1" onerror="this.style.display='none'">
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 15px;">
+                            <h4 style="margin: 0;">Part 1</h4>
+                            <span style="color: #666; font-size: 0.9rem;">Design Project →</span>
+                        </div>
+                    </a>
+
+                    <a href="work2-detail.html" class="work-item" style="display: block; text-decoration: none; color: inherit;">
+                            <img src="images/Graphic_Design_Part_02.jpg" alt="Part 1" onerror="this.style.display='none'">
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 15px;">
+                            <h4 style="margin: 0;">Part 2</h4>
+                            <span style="color: #666; font-size: 0.9rem;">Design Project →</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 3D设计作品区域 ========== -->
+        <section class="work container" id="three-d">
+            <div class="container">
+                <h2 class="section-title fade-in" style="color: #1b36ff;">02. 3D设计 | 3D Design</h2>
+                
+                <div class="work-grid fade-in">
+                    <a href="work3-detail.html" class="work-item" style="display: block; text-decoration: none; color: inherit;">
+                            <img src="images/3d-work-1.jpg" alt="3D Project 1" onerror="this.style.display='none'">
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 15px;">
+                            <h4 style="margin: 0;">3D 人物</h4>
+                            <span style="color: #666; font-size: 0.9rem;">3D Visual →</span>
+                        </div>
+                    </a>
+
+                    <a href="work4-detail.html" class="work-item" style="display: block; text-decoration: none; color: inherit;">
+                            <img src="images/3d-work-2.jpg" alt="3D Project 2" onerror="this.style.display='none'">
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 15px;">
+                            <h4 style="margin: 0;">建模项目</h4>
+                            <span style="color: #666; font-size: 0.9rem;">Coming Soon</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div> <!-- .main-content 结束 -->
+
+    <!-- ========== 页脚 (始终贴底) ========== -->
+    <footer class="footer">
+        <div class="container fade-in">
+            <p style="text-transform: uppercase; letter-spacing: 1px; color: #888; margin-bottom: 20px; font-size: 1.5rem;">有兴趣了解？联系我</p>
+            
+            <a href="mailto:hello@zhangyqiu.online" class="footer-huge-link">hello@zhangyqiu.online</a>
+            
+            <div class="footer-bottom">
+                <div class="footer-brand-info">
+                    <h2 style="color: #fff; font-size: 1.5rem; margin-bottom: 10px;">Zhangyqiu.online™</h2>
+                    <p style="color: #aaa; font-size: 0.9rem; max-width: 90%;">时尚易逝，风格永存。设计的价值在于塑造风格，而非追逐潮流。</p>
+                </div>
+
+                <div class="footer-nav-group">
+                    <h4 style="color: #fff; margin-bottom: 15px;">导航 (Nav)</h4>
+                    <ul>
+                        <li><a href="#">首页 | Home</a></li>
+                        <li><a href="#profilio">作品 | Projects</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-nav-group">
+                    <h4 style="color: #fff; margin-bottom: 15px;">社交 (Social)</h4>
+                    <ul>
+                        <li><a href="javascript:void(0)" onclick="alert('微信号：XFWARCHER')">Wechat | 微信</a></li>
+                        <li><a href="tel:18019499340">Telephone | 电话</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 滚动动画
+        document.addEventListener("DOMContentLoaded", function() {
+            const faders = document.querySelectorAll('.fade-in');
+            const appearOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+
+            const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                });
+            }, appearOptions);
+
+            faders.forEach(fader => appearOnScroll.observe(fader));
+        });
+    </script>
+</body>
+</html>
